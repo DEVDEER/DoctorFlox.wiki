@@ -2,4 +2,5 @@ Welcome to the DoctorFlox wiki!
 
 Contents
 
-* [GettingStarted]()
+* [Welcome
+* [GettingStarted](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
