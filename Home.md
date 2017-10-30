@@ -6,6 +6,7 @@ The content in this area is designed to get you started very quickly. DoctorFlox
 
 ## Content
 
+* [About DoctorFlox](https://github.com/devdeer/DoctorFlox/wiki/About-DoctorFlox)
 * [GettingStarted](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
 * [Important Types](https://github.com/devdeer/DoctorFlox/wiki/Important-Types)
   * [BaseViewModel](https://github.com/devdeer/DoctorFlox/wiki/BaseViewModel)
