@@ -61,7 +61,7 @@ Double click on the `App.xaml.cs` file in your project and change your current c
             Assembly.GetExecutingAssembly().GetTypes().Where(t => !t.IsAbstract && t.IsPublic && typeof(BaseViewModel).IsAssignableFrom(t)).ToList().ForEach(
                 viewModelType =>
                 {
-                    builder.RegisterType(viewModelType).UsingConstructor(typeof(IMessenger), typeof(SynchronizationContext)).InstancePerDependency().OnActivated(vm => ((BaseViewModel)vm.Instance).OnInstanceActivated())
+                    builder.RegisterType(viewModelType).InstancePerDependency().OnActivated(vm => ((BaseViewModel)vm.Instance).OnInstanceActivated())
                         .OnActivating(vm => ((BaseViewModel)vm.Instance).OnInstanceActivating());
                 });
             // build container and assign instance
@@ -125,7 +125,9 @@ Open the `App.xaml` now and replace the code their like this (be aware to keep y
     <Application x:Class="{##YOURNAMESPACE##}.App"
                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" d1p1:Ignorable="d"
+                 xmlns:d1p1="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+                 d1p1:Ignorable="d"
                  xmlns:local="clr-namespace:{##YOURNAMESPACE##}"
                  StartupUri="MainWindow.xaml">
         <Application.Resources>
@@ -135,6 +137,36 @@ Open the `App.xaml` now and replace the code their like this (be aware to keep y
 
 Once again: take care of all the {##YOURNAMESPACE##}-stuff! All you have to add are the lines beginning with:
 
+- xmlns:d1p1
 - xmlns:d...
 - xmlns:local...
 - <local:ViewModelLocator...
+
+Rebuild your project again!
+
+# Connecting view and view model
+
+Now comes the easy part. Double click your `MainWindow.xaml` and add the follwing to your <Window />-tag:
+
+    <Window x:Class="WpfApp4.MainWindow"
+            ...
+            Title="MainWindow" Height="350" Width="525" 
+            DataContext="{Binding MainViewModel, Source={StaticResource Locator}}">
+        <Grid>
+        
+        </Grid>
+    </Window>
+
+I ommitted some lines here. The only new line is the one starting with `DataContext=`. This tells the view to use the result of the property `MainViewModel` in our `ViewModelLocator` when it needs data.
+
+As soon as we have done this we can access all the properties of our `MainViewModel`. We could for instance replace the `Title` of our window like this:
+
+    Title="{Binding Caption}"
+
+Visual Studio should give you IntelliSense on this as you type.
+
+# Summary
+
+Hit `F5` to view your program. Be aware that Visual Studio`s XAML designer will often not display design time data due to it's limits.
+
+You can check out our [Sample Application](https://github.com/devdeer/DoctorFlox/tree/master/src/Ui/Ui.WpfSample) to see the complete code in action.
