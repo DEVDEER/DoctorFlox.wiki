@@ -1,4 +1,4 @@
-So who we are? First of all: no one special! We are 
+So who is DEVDEER? In short:
 
 1. A small company sitting in the centre of Germany and delivering Microsoft-centered solutions for our customers.
 2. A group of co-workers and enthusiasists regarding programming and doing nerdy stuff.
