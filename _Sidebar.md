@@ -5,6 +5,8 @@ Content
 * [About DEVDEER](https://github.com/devdeer/DoctorFlox/wiki/About-DEVDEER)
 * [GettingStarted](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
 * [Important Types](https://github.com/devdeer/DoctorFlox/wiki/Important-Types)
+  * [BaseObservableObject](https://github.com/devdeer/DoctorFlox/wiki/BaseObservableObject)
+  * [BaseDataModel](https://github.com/devdeer/DoctorFlox/wiki/BaseDataModel)
   * [BaseViewModel](https://github.com/devdeer/DoctorFlox/wiki/BaseViewModel)
 * [HowTo]()
   * [Call a view from a view model]()
