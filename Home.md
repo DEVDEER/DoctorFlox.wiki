@@ -8,6 +8,8 @@ The content in this area is designed to get you started very quickly. DoctorFlox
 * [About DEVDEER](https://github.com/devdeer/DoctorFlox/wiki/About-DEVDEER)
 * [Getting Started](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
 * [Important Types](https://github.com/devdeer/DoctorFlox/wiki/Important-Types)
+  * [BaseObservableObject](https://github.com/devdeer/DoctorFlox/wiki/BaseObservableObject)
+  * [BaseDataModel](https://github.com/devdeer/DoctorFlox/wiki/BaseDataModel)
   * [BaseViewModel](https://github.com/devdeer/DoctorFlox/wiki/BaseViewModel)
 * [HowTo]()
   * [Call a view from a view model]()
