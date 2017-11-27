@@ -1,4 +1,4 @@
-`devdeer.DoctorFlox.Logic.Wpf.BaseObservableObject` serves as a type which implements the `INotifyPropertyChanged` interface. The source code of the class can be found [here] https://github.com/devdeer/DoctorFlox/blob/master/src/Logic/Logic.Wpf/BaseObservableObject.cs).
+`devdeer.DoctorFlox.Logic.Wpf.BaseObservableObject` serves as a type which implements the `INotifyPropertyChanged` interface. The source code of the class can be found (here) [https://github.com/devdeer/DoctorFlox/blob/master/src/Logic/Logic.Wpf/BaseObservableObject.cs].
 
 ## Overview
 
