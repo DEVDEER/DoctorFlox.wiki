@@ -4,7 +4,7 @@
 
 First of all types like `BaseViewModel` need to inherit from this type to implement `INotifyPropertyChanged`. We decided to make this type public available because we often need this simple base type for custom inheritance too.
 
-The project itself is set up to use (Fody PropertyChanged)[https://github.com/Fody/PropertyChanged] to auto-inject the calling of `OnPropertyChanged` method internally. 
+The project itself is set up to use [Fody PropertyChanged](https://github.com/Fody/PropertyChanged) to auto-inject the calling of `OnPropertyChanged` method internally. 
 
 ## Methods
 
