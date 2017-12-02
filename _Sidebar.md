@@ -8,6 +8,7 @@ Content
   * [BaseObservableObject](https://github.com/devdeer/DoctorFlox/wiki/BaseObservableObject)
   * [BaseDataModel](https://github.com/devdeer/DoctorFlox/wiki/BaseDataModel)
   * [BaseViewModel](https://github.com/devdeer/DoctorFlox/wiki/BaseViewModel)
+  * [ErrorValdiationHelper](https://github.com/devdeer/DoctorFlox/wiki/ErrorValdiationHelper)
 * [HowTo]()
   * [Call a view from a view model]()
   * [Use the Messenger]()
