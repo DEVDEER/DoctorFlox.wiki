@@ -1,0 +1,1 @@
+Provides logic for wrapping error-validation when `IDataErrorInfo` is used.
