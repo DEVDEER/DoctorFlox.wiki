@@ -10,9 +10,21 @@ This type is a good inheritance-source for data model implementations. It wraps 
 
 This method is used for `IDataErrorInfo`-related error-handling. It gets called internally to run the [ErrorValdiationHelper](https://github.com/devdeer/DoctorFlox/wiki/ErrorValdiationHelper) of DoctorFlox which will inspect the code for validation-attributes coming from `System.ComponentModel.DataAnnotations`. 
 
+### OnErrorsChanged
+
+Is called internally whenever the `Errors`-collection changed. This can be used in children to trigger the event manually.
+
+### OnErrorsCollected
+
+Is called by at the end of `CollectErrors` to allow children to hook into this point in the application by overriding this method. It has no implementation logic in this class.
+
 ### Validate/ValidateAsync
 
 Allows to re-validate the complete model from outside. The method is used by `INotifyDataErrorInfo`-logic internally and it should not be necessary to call it manually. 
+
+### ValidateProperty
+
+Is called by internal logic when the value of a property has changed it's value to re-evaluate this property. This can be done from outside too to trigger the logic directly.
 
 ## Properties
 
@@ -29,3 +41,9 @@ See `HasErrors` below for the details because this property simply returns the r
 ### HasErrors
 
 Returns `true` if `HasErrors` contains at least one item. This can be used to bind error-depending controls more conveniant.
+
+## Events
+
+### ErrorsChanged
+
+Can be consumed to detect changes on errors.
