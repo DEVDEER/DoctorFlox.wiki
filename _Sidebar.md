@@ -14,4 +14,4 @@ Content
   * [Use the Messenger](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-the-Messenger)
   * [Use Commands](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-commands)
   * [Bind UI events to a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-UI-events-to-a-view-model)
-  * [Bind lists correctly]()
+  * [Bind lists correctly](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-lists-correctly)
