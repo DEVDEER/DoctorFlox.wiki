@@ -18,3 +18,4 @@ The content in this area is designed to get you started very quickly. DoctorFlox
   * [Use Commands](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-commands)
   * [Bind UI events to a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-UI-events-to-a-view-model)
   * [Bind lists correctly](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-lists-correctly)
+  * [Implement error validation](https://github.com/devdeer/DoctorFlox/wiki/Howto-implement-error-validation)
