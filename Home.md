@@ -14,7 +14,7 @@ The content in this area is designed to get you started very quickly. DoctorFlox
   * [ErrorValdiationHelper](https://github.com/devdeer/DoctorFlox/wiki/ErrorValdiationHelper)
 * [HowTo]()
   * [Call a view from a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-call-a-view-from-a-view-model)
-  * [Use the Messenger]()
+  * [Use the Messenger](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-the-Messenger)
   * [Use Commands]()
   * [Bind UI events to a view model]()
   * [Bind lists correctly]()
