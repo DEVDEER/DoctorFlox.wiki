@@ -15,6 +15,6 @@ The content in this area is designed to get you started very quickly. DoctorFlox
 * [HowTo]()
   * [Call a view from a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-call-a-view-from-a-view-model)
   * [Use the Messenger](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-the-Messenger)
-  * [Use Commands]()
+  * [Use Commands](https://github.com/devdeer/DoctorFlox/wiki/Howto-use-commands)
   * [Bind UI events to a view model]()
   * [Bind lists correctly]()
