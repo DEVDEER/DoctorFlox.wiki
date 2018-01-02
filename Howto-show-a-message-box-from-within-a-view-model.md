@@ -18,3 +18,4 @@ Because we already implemented logic to auto-detect the view for a view model us
         }        
    }
 
+The internally implementation will make sure that the message-boxe`s owner is set to the correct window.
