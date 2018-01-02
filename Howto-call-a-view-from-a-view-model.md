@@ -6,27 +6,13 @@ A very common task to accomplish in MVVM applications is to open another window 
 
 The MVVM pattern defines that a view model is not allowed to "know" anything about any of the views in the application. On the other hand a view models lifecycle begins normally whenever a view binds it data context against an instance of it. This brings in a form of a devils cycle. This is because in most cases you want to use a certain `ICommand` in one view model to perform the operation of opening another window which will instantiate it's view model and so on.
 
-To solve this problem without falling back to code behind DoctorFlox provides 2 solutions.
+To solve this problem without falling back to code behind DoctorFlox provides 3 solutions.
 
 ## Solution 1: Using the Messenger
 
 The best way to perform this task in terms of the MVVM pattern would be to use the `Messenger`. The idea is that the first view model sends a message stating that it "wants" a window to be opened. Then some component (we call it a "MessageListener") will receive this "wish" and perform the operation of instantiating the window.
 
-To do this first of all override `InitMessenger` in the view model of the start view of the application:
-
-    protected override void InitMessenger()
-    {
-        base.InitMessenger();
-        MessengerInstance.Register<DataMessage<MainViewModel, MainViewModel, string>>(
-            this,
-            ThreadCallbackOption.UiThread,
-            m =>
-            {
-                Message = m.Data;
-            });
-    }
-
-Then all you need to do is to push the desired message to the `Messenger` whenever the command for opening the window is triggered:
+Tp accomplish this, all you need to do is to push a `WindowOpenRequestMessage` to the `Messenger` whenever the command for opening the window is triggered:
 
     protected override void InitCommands()
     {
