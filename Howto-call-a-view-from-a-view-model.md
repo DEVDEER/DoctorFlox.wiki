@@ -4,7 +4,7 @@ A very common task to accomplish in MVVM applications is to open another window 
 
 The MVVM pattern defines that a view model is not allowed to "know" anything about any of the views in the application. On the other hand a view models lifecycle begins normally whenever a view binds it data context against an instance of it. This brings in a form of a devils cycle. This is because in most cases you want to use a certain `ICommand` in one view model to perform the operation of opening another window which will instantiate it's view model and so on.
 
-To solve this problem without falling back to code behind DoctorFlox provides 3 solutions.
+To solve this problem without falling back to code behind DoctorFlox provides 2 solutions.
 
 ## Solution 1: Using the Messenger
 
@@ -18,11 +18,76 @@ To accomplish this, all you need to do is to push a `WindowOpenRequestMessage` t
         OpenChildWindowCommand = new RelayCommand(
             () =>
             {
-                MessengerInstance.Send(new WindowOpenRequestMessage(WindowType.ChildWindow));                
+                MessengerInstance.Send(new WindowOpenRequestMessage(WindowType.SecondWindow));                
             });
     }
 
-This message is always automatically observed by all `BaseViewModel`s and thus will be handled accordingly.
+This message inherits from `DataMessage<T>`:
+
+    public class WindowOpenRequestMessage : DataMessage<WindowType>
+    {
+        public WindowOpenRequestMessage(WindowType data) : base(data)
+        {            
+        }
+    }
+
+The `WindowType` is an enum that we have defined:
+
+    public enum WindowType
+    {
+        Unkown = 0,
+        MainWindow = 1,
+        SecondWindow = 2
+    }
+
+The next step is to bring in a new class in our view-project (see: [MessageListener](https://github.com/devdeer/DoctorFlox/blob/master/src/Ui/Ui.WpfSample/MessageListener.cs)) The purpose if this class is not handle all `Messenger`-messages on a single place.
+
+To ensure that this class is instantiated together with our first view, we will use a trick here. In the sample linked above you can see that there is a kind of senseless property `IsValid` which always returns `true`. We did this on purpose. Now in the first step we can make the `MessageListener` to an app-resource in `App.xaml`:
+
+    <Application.Resources>
+        ...
+        <WpfSample:MessageListener x:Key="MessageListener" x:Shared="True" />
+        ...
+    </Application.Resources>
+
+This can be used as a variable now and we will bind it using the `IsValid`-property mentioned earlier in the `MainWindow`:
+
+    <Window x:Class="devdeer.DoctorFlox.Ui.WpfSample.MainWindow"
+            ...
+            IsEnabled="{Binding IsValid, Source={StaticResource MessageListener}}"
+            ... />
+
+This way we don't have to take care about instantiating the `MessageListener` because it will come to life as soon as there is a main window.
+
+Inside of the `MessageListener` there is a central method which takes care of all messages that should be handled globally:
+
+    Window window = null;
+    switch (message.Data)
+    {
+        case WindowType.ChildWindow:
+            window = new ChildWindow();
+            break;
+        case WindowType.CollectionWindow:
+            window = new ChildWindow();
+            break;
+    }
+    if (window == null)
+    {
+        // we cannot open the type of window the caller intented to
+        throw new ApplicationException("Invalid window type.");
+    }
+    // set the owner to the main window and open the window
+    window.Owner = Application.Current.MainWindow;
+    try
+    {
+        window.ShowDialog();
+    }
+    catch (Exception ex)
+    {
+        throw new ApplicationException("Could not open the window!", ex);
+    }
+
+Now every time we will introduce a new window to our application we have to add a corresponding value to the `WindowType`-enum, perform some changes on the `switch` in `MessageListener` and send a message containing the new enum to fire 
 
 ## Solution 2: Use BaseViewModel.CreateWindowInstance
 
