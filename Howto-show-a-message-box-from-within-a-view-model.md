@@ -1,5 +1,3 @@
-## Summary
-
 It's a common scenario in many projects to show a simple message box. Using MVVM this can be a mess because normally you would have to use messages to let the underlaying view to the work for you. This is because in most scenarios you want to pass in the owner of the message box to the call too. This is important so that the message box cannot hide itself behind the window that called her.
 
 ## BaseViewModel has everything in place
