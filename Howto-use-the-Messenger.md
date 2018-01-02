@@ -1,5 +1,3 @@
-## Summary
-
 To communicate between different components in a MVVM application without bringing in the need of adding references between them (which is not always possible without breaking the pattern itself) you can use the [Messenger](https://github.com/devdeer/DoctorFlox/blob/master/src/Logic/Logic.Wpf/Messages/Messenger.cs).
 
 The idea of the `Messenger` is to provide a bus on which you can send and retrieve messages. To allow the framework to wire-up everything in the correct way, there is only one messenger per `AppDomain` (singleton). 
