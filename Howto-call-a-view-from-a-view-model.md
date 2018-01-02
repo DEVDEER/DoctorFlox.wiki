@@ -12,7 +12,31 @@ To solve this problem without falling back to code behind DoctorFlox provides 2 
 
 The best way to perform this task in terms of the MVVM pattern would be to use the `Messenger`. The idea is that the first view model sends a message stating that it "wants" a window to be opened. Then some component (we call it a "MessageListener") will receive this "wish" and perform the operation of instantiating the window.
 
-    TODO: IMPLEMENT SAMPLE HERE
+To do this first of all override `InitMessenger` in the view model of the start view of the application:
+
+    protected override void InitMessenger()
+    {
+        base.InitMessenger();
+        MessengerInstance.Register<DataMessage<MainViewModel, MainViewModel, string>>(
+            this,
+            ThreadCallbackOption.UiThread,
+            m =>
+            {
+                Message = m.Data;
+            });
+    }
+
+Then all you need to do is to push the desired message to the `Messenger` whenever the command for opening the window is triggered:
+
+    protected override void InitCommands()
+    {
+        base.InitCommands();       
+        OpenChildWindowCommand = new RelayCommand(
+            () =>
+            {
+                MessengerInstance.Send(new WindowOpenRequestMessage(WindowType.ChildWindow));                
+            });
+    }
 
 ## Solution 2: Use BaseViewModel.CreateWindowInstance
 
