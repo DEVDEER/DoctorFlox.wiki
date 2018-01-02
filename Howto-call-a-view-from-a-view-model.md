@@ -12,7 +12,7 @@ To solve this problem without falling back to code behind DoctorFlox provides 3 
 
 The best way to perform this task in terms of the MVVM pattern would be to use the `Messenger`. The idea is that the first view model sends a message stating that it "wants" a window to be opened. Then some component (we call it a "MessageListener") will receive this "wish" and perform the operation of instantiating the window.
 
-Tp accomplish this, all you need to do is to push a `WindowOpenRequestMessage` to the `Messenger` whenever the command for opening the window is triggered:
+To accomplish this, all you need to do is to push a `WindowOpenRequestMessage` to the `Messenger` whenever the command for opening the window is triggered:
 
     protected override void InitCommands()
     {
