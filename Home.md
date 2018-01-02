@@ -19,4 +19,4 @@ The content in this area is designed to get you started very quickly. DoctorFlox
   * [Bind UI events to a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-UI-events-to-a-view-model)
   * [Bind lists correctly](https://github.com/devdeer/DoctorFlox/wiki/Howto-bind-lists-correctly)
   * [Implement error validation](https://github.com/devdeer/DoctorFlox/wiki/Howto-implement-error-validation)
-  * [Show a message box from within a view model](Howto show a message box from within a view model)
+  * [Show a message box from within a view model](https://github.com/devdeer/DoctorFlox/wiki/Howto-show-a-message-box-from-within-a-view-model)
