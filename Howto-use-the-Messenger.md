@@ -96,7 +96,7 @@ Then in the `SecondViewModel` we would change the registration:
             ThreadCallbackOption.UiThread,
             m =>
             {
-                ShowMessageBox($"Message from first view: {m.Data}.");
+                Trace.TraceInformation($"Message from first view: {m.Data}.");
             });
     }
 
