@@ -24,6 +24,8 @@ To accomplish this, all you need to do is to push a `WindowOpenRequestMessage` t
             });
     }
 
+This message is always automatically observed by all `BaseViewModel`s and thus will be handled accordingly.
+
 ## Solution 2: Use BaseViewModel.CreateWindowInstance
 
 Let's say you have defined a `FirstViewModel` bound to a `FirstView` and a `SecondViewModel` bound to a `SecondView`. 
