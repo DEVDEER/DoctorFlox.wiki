@@ -17,3 +17,4 @@ Because we already implemented logic to auto-detect the view for a view model us
             var result = ShowMessageBox($"Are you sure?", "This is the caption", MessageBoxButton.YesNo, MessageBoxImage.Question);
         }        
    }
+
