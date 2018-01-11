@@ -8,7 +8,7 @@ Open Visual Studio and create a new project of type `WPF App (.NET Framework)`. 
 
 Open the `Package Manager Console` and type
 
-    install-package devdeer.DoctorFlox -IncludePrerelease
+    install-package devdeer.DoctorFlox
 
 Add another NuGet reference to [AutoFac](https://autofac.org/). We will use it as our [DI container](https://en.wikipedia.org/wiki/Dependency_injection). Type the following again in the `Package Manager Console`:
 
