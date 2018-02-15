@@ -73,6 +73,18 @@ Double click on the `App.xaml.cs` file in your project and change your current c
 
 We need to explain this a little bit. First of all we will initialize the `DispatcherHelper` built into DoctorFlox. This basically takes the current UI thread and will remember it for future use. The main part of the method now will set up dependency injection using AutoFac stuff. Basically we are telling AutoFac how to retrieve views and view models automatically when they are needed. 
 
+If your view models are outsourced to another assembly you need to change the line for the view model registration to something like this:
+
+    // register all view models
+    typeof(MainViewModel).Assembly.GetTypes().Where(t => !t.IsAbstract && t.IsPublic && typeof(BaseViewModel).IsAssignableFrom(t)).ToList().ForEach(
+        viewModelType =>
+        {
+            builder.RegisterType(viewModelType).InstancePerDependency().OnActivated(vm => ((BaseViewModel)vm.Instance).OnInstanceActivated())
+                        .OnActivating(vm => ((BaseViewModel)vm.Instance).OnInstanceActivating());
+        });
+
+assuming that you have a type called `MainViewModel`. 
+
 The last line in App.xaml.cs is interesting. It tells the `ViewModelLocationProvider` of DoctorFlox that it should use our AutoFac container to resolve dependencies when it is needed.
 
 # Adding our first view model
