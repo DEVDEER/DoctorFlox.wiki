@@ -10,10 +10,10 @@ We are a bunch of Geeks and so Star Trek is kind of a natural source for project
 
 ![Logo](https://devdeer.blob.core.windows.net/shared/doctorflox/doctorflox_128.png)
 
-Our good friend [Martin](http://martin-dahms.de) designed us the logo. We like it a lot because it nicely combines coding and curly braces of WPF binding together with the admirable figure of Phlox's face making his unique bright smile. Thanks Martin!
+Our good friend [Martin](http://martin-dahms.de) designed the logo for us. We like it a lot because it nicely combines coding and curly braces of WPF binding together with the admirable figure of Phlox's face making his unique bright smile. Thanks Martin!
 
 ## Installation
 
 DoctorFlox is available on [NuGet](https://www.nuget.org/packages/devdeer.DoctorFlox). Using NuGet tools just type
 
-    install-package devdeer.DoctorFlox -IncludePrerelease
+    install-package devdeer.DoctorFlox
