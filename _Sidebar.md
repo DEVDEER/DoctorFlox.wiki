@@ -3,7 +3,7 @@ Content
 * [Home](https://github.com/devdeer/DoctorFlox/wiki)
 * [About DoctorFlox](https://github.com/devdeer/DoctorFlox/wiki/About-DoctorFlox)
 * [About DEVDEER](https://github.com/devdeer/DoctorFlox/wiki/About-DEVDEER)
-* [GettingStarted](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
+* [Getting Started](https://github.com/devdeer/DoctorFlox/wiki/Getting-Started)
 * [Important Types](https://github.com/devdeer/DoctorFlox/wiki/Important-Types)
   * [BaseObservableObject](https://github.com/devdeer/DoctorFlox/wiki/BaseObservableObject)
   * [BaseDataModel](https://github.com/devdeer/DoctorFlox/wiki/BaseDataModel)
