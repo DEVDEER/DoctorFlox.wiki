@@ -1,4 +1,8 @@
-DoctorFlox is a lightweight MVVM library for .NET. It is taking a lot of code and ideas from [MVVM Light Toolkit](http://www.mvvmlight.net/) by Laurant Bugnion because it is not maintained anymore. We also took ideas and code from [Prism](https://github.com/PrismLibrary/Prism) because they told us that WPF is not in their focus anymore (see this [Issue](https://github.com/PrismLibrary/Prism/issues/1211)).
+DoctorFlox is a lightweight MVVM library for .NET. It is taking a lot of code and ideas from [MVVM Light Toolkit](http://www.mvvmlight.net/) by Laurant Bugnion. We also took ideas and code from [Prism](https://github.com/PrismLibrary/Prism) because they told us that WPF is not in their focus anymore (see this [Issue](https://github.com/PrismLibrary/Prism/issues/1211)).
+
+At the time we started our work on the project it was pretty unclear, where MvvmLight will head to. It had broken dependencies in a lot of projects because the component ServiceLocator was taken over by another team and they decided to change their namespaces internally. For a few months there wasn't a new verison of MvvmLight which now is available. 
+
+This broght up the idea to implement something by ourselves because we although we still like the lightweight approach of MvvmLight we don't think that bundling in one specific IoC container is a good idea. That was the starting point for DoctorFlox.
 
 We polished the source code and got rid of the Silverlight and DotnetFx components. We concentrate on the full .NET Framework currently. Future releases might involve .NET Core components too.
 
